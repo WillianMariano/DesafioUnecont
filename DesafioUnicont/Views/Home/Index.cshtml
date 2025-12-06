@@ -1,0 +1,22 @@
+﻿@model DesafioUnicont.Models.ImportXmlModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h3>Upload de Notas Fiscais XML</h3> 
+
+    <form asp-action="Upload" asp-controller="Home" method="post" enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label asp-for="ArquivoXml"></label>
+            <input type="file" asp-for="ArquivoXml" class="form-control-file" /> 
+        </div>
+        <hr />
+        <button type="submit" class="btn btn-primary">
+           Importar XML
+        </button>
+    </form>
+    <div style="color: red;">@ViewBag.Erro</div>
+    <div style="color: green;">@ViewBag.Sucesso</div>
+</div>
